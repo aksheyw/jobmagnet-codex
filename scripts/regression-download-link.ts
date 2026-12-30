@@ -87,5 +87,15 @@ async function call(body: unknown): Promise<Sent> {
   check("a missing job id is rejected with 400", r.status === 400);
 }
 
+// ── clientIp: the rate-limit key for public routes ──
+{
+  const { clientIp } = await import("../lib/client-ip.js");
+  check("uses the Cloudflare visitor address when present", clientIp({ "cf-connecting-ip": "203.0.113.7" }, "172.23.0.1") === "203.0.113.7");
+  check("two visitors get two different keys", clientIp({ "cf-connecting-ip": "203.0.113.7" }, "172.23.0.1") !== clientIp({ "cf-connecting-ip": "198.51.100.9" }, "172.23.0.1"));
+  check("falls back to the socket address when the header is missing", clientIp({}, "172.23.0.1") === "172.23.0.1");
+  check("falls back when the header is blank", clientIp({ "cf-connecting-ip": "  " }, "172.23.0.1") === "172.23.0.1");
+  check("takes the first value of a repeated header", clientIp({ "cf-connecting-ip": ["203.0.113.7", "x"] }, "172.23.0.1") === "203.0.113.7");
+}
+
 console.log(`\n${passed}/${passed + failed} passed`);
 if (failed > 0) process.exit(1);
