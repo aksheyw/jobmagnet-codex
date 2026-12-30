@@ -1,4 +1,5 @@
 import type { Codex } from "@openai/codex-sdk";
+import { CODEX_MODEL } from "../lib/codex-client.js";
 import {
   PitchSectionJsonSchema,
   PitchSectionSchema,
@@ -43,6 +44,7 @@ export async function runPitchAgent(
 
   const t0 = Date.now();
   const thread = codex.startThread({
+    model: CODEX_MODEL,
     skipGitRepoCheck: true,
     workingDirectory,
     sandboxMode: "workspace-write",
@@ -159,7 +161,8 @@ TASKS:
    - metrics_to_track / tradeoffs / guardrails: short strings, populated per your stance lens.
 4. EVIDENCE for this stance: ${guide.evidenceRule}
    SVG FORMAT (exact): set evidence[0].url to "data:image/svg+xml;utf8," followed by the URL-encoded SVG markup. Use single quotes for all XML attributes and encode spaces as %20. The SVG MUST be valid, self-contained XML (no external <image>/href refs), use a viewBox sized roughly 16:9 (e.g. 720×420), a white background, 1-2 restrained accent colors, and readable labels. Keep it under ~3KB. evidence[0].caption: one short sentence describing what the visual shows. evidence[0].type MUST be "wireframe-svg" for the builder stance and "diagram-svg" for every other stance.
-5. confidence: a float 0.0-1.0 reflecting how grounded the critique is in fetched evidence. If you fetched the page and the seed is specific, 0.7-0.9; if the fetch was thin, 0.4-0.6.
+5. PLAIN TEXT ONLY in title, problem, hypothesis, proposed_solution, metrics_to_track, tradeoffs, guardrails and every evidence caption. These strings are shown to the reader exactly as written. No markdown: no [text](url) links, no **bold**, no backticks, no bullet characters. Name a page in words ("the FigJam page") and never paste its URL.
+6. confidence: a float 0.0-1.0 reflecting how grounded the critique is in fetched evidence. If you fetched the page and the seed is specific, 0.7-0.9; if the fetch was thin, 0.4-0.6.
 
 OUTPUT: JSON matching the provided schema. All fields required. stance MUST be exactly "${inputs.stance}". seed MUST be the cleaned seed text above. evidence MUST contain exactly one item.`;
 }

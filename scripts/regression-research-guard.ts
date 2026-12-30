@@ -128,7 +128,7 @@ check(
 // ── runResearchWithRetry: a THROWN attempt (transient Codex/network) is also retried ──
 {
   let calls = 0;
-  let recovered = false;
+  let recovered: boolean;
   try {
     const out = await runResearchWithRetry(async () => {
       calls++;
