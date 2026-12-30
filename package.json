@@ -1,7 +1,7 @@
 {
   "name": "jobmagnet-codex",
   "version": "0.1.0",
-  "description": "JobMagnet VPS bridge — Codex SDK agent runtime on Hostinger",
+  "description": "JobMagnet VPS bridge \u2014 Codex SDK agent runtime on Hostinger",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -10,7 +10,8 @@
     "dev": "tsx watch server.ts",
     "build": "tsc",
     "start": "node --enable-source-maps dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx scripts/regression-normalize-domain.ts && tsx scripts/regression-research-guard.ts"
   },
   "dependencies": {
     "@fastify/rate-limit": "^10.0.0",
