@@ -38,7 +38,8 @@ export async function signDownloadHandler(req: FastifyRequest, reply: FastifyRep
     if (!st.isFile()) {
       return reply.code(404).send({ ok: false, error: "portfolio not found" });
     }
-  } catch {
+  } catch (err) {
+    req.log.warn({ err, jobId }, "sign-download: zip not found");
     return reply.code(404).send({ ok: false, error: "portfolio not found" });
   }
 
