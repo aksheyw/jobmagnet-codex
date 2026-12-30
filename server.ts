@@ -6,6 +6,7 @@ import { healthHandler } from "./routes/health.js";
 import { runAgentHandler } from "./routes/run-agent.js";
 import { downloadHandler } from "./routes/download.js";
 import { orchestrateHandler } from "./routes/orchestrate.js";
+import { signDownloadHandler } from "./routes/sign-download.js";
 
 const PORT = Number(process.env.VPS_PORT ?? 8443);
 
@@ -59,6 +60,11 @@ app.post(
   "/orchestrate",
   { config: { rateLimit: { max: 6, timeWindow: "1 minute" } } },
   orchestrateHandler,
+);
+app.post(
+  "/sign-download",
+  { config: { rateLimit: { max: 30, timeWindow: "1 minute" } } },
+  signDownloadHandler,
 );
 app.get(
   "/download/:jobId",
