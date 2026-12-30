@@ -6,6 +6,8 @@ import { healthHandler } from "./routes/health.js";
 import { runAgentHandler } from "./routes/run-agent.js";
 import { downloadHandler } from "./routes/download.js";
 import { orchestrateHandler } from "./routes/orchestrate.js";
+import { signDownloadHandler } from "./routes/sign-download.js";
+import { clientIp } from "./lib/client-ip.js";
 
 const PORT = Number(process.env.VPS_PORT ?? 8443);
 
@@ -60,9 +62,26 @@ app.post(
   { config: { rateLimit: { max: 6, timeWindow: "1 minute" } } },
   orchestrateHandler,
 );
+// Called only by the app, with the bearer secret, and it is cheap (one stat and
+// one HMAC). The app applies the per-visitor limit; this cap is a backstop.
+app.post(
+  "/sign-download",
+  { config: { rateLimit: { max: 300, timeWindow: "1 minute" } } },
+  signDownloadHandler,
+);
+// Public route, so the limit is per real visitor (see lib/client-ip.ts). Keyed on
+// the socket IP it was one bucket for everyone: one visitor could block all downloads.
 app.get(
   "/download/:jobId",
-  { config: { rateLimit: { max: 30, timeWindow: "1 minute" } } },
+  {
+    config: {
+      rateLimit: {
+        max: 30,
+        timeWindow: "1 minute",
+        keyGenerator: (req) => clientIp(req.headers, req.ip),
+      },
+    },
+  },
   downloadHandler,
 );
 
