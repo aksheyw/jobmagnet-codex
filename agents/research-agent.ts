@@ -1,4 +1,5 @@
 import type { Codex } from "@openai/codex-sdk";
+import { CODEX_MODEL } from "../lib/codex-client.js";
 import {
   JobContextJsonSchema,
   JobContextSchema,
@@ -84,6 +85,7 @@ export async function runResearchAgent(
 
   const t0 = Date.now();
   const thread = codex.startThread({
+    model: CODEX_MODEL,
     skipGitRepoCheck: true,
     workingDirectory,
     sandboxMode: "workspace-write",

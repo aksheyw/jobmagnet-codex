@@ -1,4 +1,5 @@
 import type { Codex } from "@openai/codex-sdk";
+import { CODEX_MODEL } from "../lib/codex-client.js";
 import {
   NarrativeJsonSchema,
   NarrativeSchema,
@@ -49,6 +50,7 @@ export async function runNarrativeAgent(
 ): Promise<NarrativeResult> {
   const t0 = Date.now();
   const thread = codex.startThread({
+    model: CODEX_MODEL,
     skipGitRepoCheck: true,
     workingDirectory,
     sandboxMode: "workspace-write",

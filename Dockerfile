@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y \
     curl ca-certificates git \
     && rm -rf /var/lib/apt/lists/*
 
-RUN npm install -g @openai/codex@0.133.0 \
+RUN npm install -g @openai/codex@0.180.0 \
     && codex --version
 
 WORKDIR /opt/app

@@ -6,7 +6,7 @@
 
 [![Product UI](https://img.shields.io/badge/Product_UI-jobmagnet--app-4F46E5?style=for-the-badge)](https://github.com/aksheyw/jobmagnet-app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-[![Codex SDK](https://img.shields.io/badge/@openai%2Fcodex--sdk-0.133-black?style=for-the-badge)](https://www.npmjs.com/package/@openai/codex-sdk)
+[![Codex SDK](https://img.shields.io/badge/@openai%2Fcodex--sdk-0.180-black?style=for-the-badge)](https://www.npmjs.com/package/@openai/codex-sdk)
 
 </div>
 
@@ -73,7 +73,7 @@ Bearer tokens are compared in constant time (`timingSafeEqual`). Per-route rate 
 
 <br>
 
-**Node 22** · **Fastify 5** · **`@openai/codex-sdk` 0.133** · **archiver** · **@supabase/supabase-js** · **Zod 3** · **@fastify/rate-limit** · Docker · Cloudflare Tunnel · ChatGPT Plus OAuth.
+**Node 22** · **Fastify 5** · **`@openai/codex-sdk` 0.180** · **archiver** · **@supabase/supabase-js** · **Zod 3** · **@fastify/rate-limit** · Docker · Cloudflare Tunnel · ChatGPT Plus OAuth.
 
 ```bash
 ssh root@<your-vps-host>
